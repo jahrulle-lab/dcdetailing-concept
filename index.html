@@ -32,9 +32,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bl2);outline-offset
 .top{position:fixed;inset:0 0 auto;z-index:21;height:40px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px;background:linear-gradient(90deg,#0f5fd1,#0b1830 45%,#7a3f12);font:600 15px Rajdhani,sans-serif;letter-spacing:.03em;white-space:nowrap;overflow:hidden}
 .top em{font:400 22px 'Mr Dafoe',cursive;color:#7cc2ff}.top a{color:var(--cu2);text-decoration:none;border-bottom:1px solid}
 .nav{top:40px!important}.hero{padding-top:150px!important}html{scroll-padding-top:116px!important}
-@media(max-width:600px){.top .hide{display:none}}
+@media(max-width:600px){.top .hide{display:none}.top .lng{display:none}}
 </style>
-<div class="top"><span>Premium detailing · wij halen en brengen<span class="hide"> · Brabant &amp; Noord-Holland</span> · laat je auto <em>stralen</em></span><a href="#boeken">Plan afspraak →</a></div>
+<div class="top"><span>Premium detailing · wij halen en brengen<span class="hide"> · Brabant &amp; Noord-Holland</span><span class="lng"> · laat je auto <em>stralen</em></span></span><a href="#boeken">Plan afspraak →</a></div>
 <style>
 .nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);background:#07090dcc;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff0d}
 .nav img{height:54px;filter:drop-shadow(0 0 14px #1e8bff55)}.nav ul{display:flex;gap:22px;list-style:none;margin:0 auto 0 12px;padding:0;font-size:14px;font-weight:500}
@@ -312,7 +312,7 @@ if(window.THREE){
  const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));st.appendChild(R.domElement);
  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.set(0,0,9);
  const G=new THREE.Group();
- const tex=new THREE.TextureLoader().load('logo3d.png');tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;
+ let draw1=()=>{};const tex=new THREE.TextureLoader().load('logo3d.png',()=>draw1());tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;
  const pw=4.6,ph=4.6*1202/1308,pl=new THREE.PlaneGeometry(pw,ph),D=.5,K=28;
  /* dikte: gestapelde silhouet-lagen in koper, echte logo voor en achter */
  const edge=new THREE.MeshStandardMaterial({map:tex,color:0x8a4a1c,metalness:.9,roughness:.35,alphaTest:.5,side:THREE.DoubleSide});
@@ -330,14 +330,14 @@ if(window.THREE){
  pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
  const dots=new THREE.Points(pg,new THREE.PointsMaterial({color:0x5fb3ff,size:.045,transparent:true,opacity:.8}));S.add(dots);
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
- const fit=()=>{const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.z=w<500?11:9;C.updateProjectionMatrix()};
+ const fit=()=>{const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.z=w<500?11:9;C.updateProjectionMatrix();draw1()};
  const ro=new ResizeObserver(fit);ro.observe(st);fit();
  const t0=performance.now();
  const loop=()=>{const t=(performance.now()-t0)/1000;
   G.rotation.y=(rm?0:Math.sin(t*.6)*.55)+mx*.6;G.rotation.x=my*.35;G.position.y=rm?0:Math.sin(t*1.2)*.12;
   ring.rotation.z=t*.4;dots.rotation.y=t*.03;L1.position.x=Math.sin(t)*6;L2.position.x=Math.cos(t*.8)*6;
   R.render(S,C);if(!rm)requestAnimationFrame(loop)};
- loop();if(rm)tex.onUpdate=()=>R.render(S,C);
+ draw1=()=>R.render(S,C);loop();
 }else{st.innerHTML='<img src="logo.png" alt="" style="width:80%;margin:auto;display:block">'}
 }
 </script>
